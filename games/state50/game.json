@@ -1,0 +1,8 @@
+{
+  "name": "State 50",
+  "description": "Name all 50 states",
+  "categories": ["Geography"],
+  "icon": "map",
+  "color": "mint",
+  "instructions": "Choose a time limit or set it to 0 for unlimited play.\n\nIn Classic mode, type the name of any U.S. state. In Location mode, tap a state on the map, then type its name. Pinch to zoom in on smaller states.\n\nCorrect names count automatically as you type. Try to fill in all 50 states!"
+}
