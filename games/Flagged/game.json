@@ -1,0 +1,8 @@
+{
+  "name": "Flagged",
+  "description": "Identify countries by their flags",
+  "categories": ["Geography", "Speed"],
+  "icon": "flag",
+  "color": "emerald",
+  "instructions": "Choose between Multiple Choice and Type Answer, then customize your timer, difficulty, and regions.\n\nIn Multiple Choice, select the correct country from four options. In Type Answer, enter the country's name or skip flags you don't recognize. Correct answers count automatically.\n\nChallenge friends by sharing your six-character game code. Everyone gets the same flags in the same order. Press Play Again to compete in another round using the same code!\n\nGet the most correct answers to win. The fastest completion time breaks a tie!"
+}
