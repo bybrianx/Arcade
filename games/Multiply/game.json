@@ -1,0 +1,8 @@
+{
+  "name": "Multiply",
+  "description": "Times tables 1–12",
+  "categories": ["Math", "Speed"],
+  "icon": "bolt",
+  "color": "blue",
+  "instructions": "Choose Worksheet to see several problems at once or Single to solve one at a time. Pick a timed round, or choose Custom and set Seconds to 0 for untimed play.\n\nUse the keypad or keyboard to enter each product. The game advances automatically when you enter enough digits. Tap Next or press Enter to skip a problem.\n\nTo focus on particular times tables, select Practice specific tables before you start."
+}

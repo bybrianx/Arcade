@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Multiply</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
+<body><main>
+<section id="home">
+<button id="theme" aria-label="Toggle dark mode"></button>
+<div class="intro"><h1>Multiply</h1>
+<div id="subtitle">Tables 1–12</div>
+<div id="modes"><button aria-pressed="true">Worksheet</button><button aria-pressed="false">Single</button></div>
+</div><div class="options">
+<div hidden id="practice"><label>Choose your tables</label><div id="tables"></div></div>
+<div id="cards" role="group" aria-label="Game mode"></div>
+<div hidden id="custom">
+<label>Seconds<input id="duration" type="number" inputmode="numeric" min="0" max="5999" value="90" required></label>
+<label>Questions<input id="quantity" type="number" inputmode="numeric" min="1" max="1000" value="40" required></label>
+<small>0 seconds = untimed · 1–1,000 questions</small>
+</div>
+<button class="primary" id="start">Start</button>
+<button class="link" id="switcher">Practice specific tables</button></div>
+</section>
+<section id="game" tabindex="-1" hidden>
+<header><button id="leave" aria-label="End round">Multiply</button><span id="round"></span><div><span id="clock"></span><small id="count"></small></div></header>
+<div id="sheet" tabindex="0" aria-label="Multiplication problems"></div>
+<aside><div id="pad"></div><p id="hint">Use the number keys or keypad.<br>Enter advances · Backspace erases</p><button class="link" id="early" onclick="document.querySelector('dialog').showModal()">Finish early</button></aside>
+</section>
+<section id="results" hidden>
+<div class="intro"><h1>Multiply</h1><h2></h2><div id="summary"></div><div id="comparison"></div>
+</div><div class="options"><div id="grades" aria-live="polite"></div>
+<button class="primary" id="again">Play Again</button><button id="copy">Copy results</button>
+<textarea hidden readonly id="manual" aria-label="Select and copy results"></textarea>
+<div class="links"><button class="link" id="change">Change Mode</button><button class="link" id="back">Home</button></div></div>
+</section>
+<dialog><h2>Finish early?</h2><p>Grade your answers so far.</p><button class="primary" id="finish">Finish</button><button class="link" id="resume">Keep playing</button></dialog>
+</main></body></html>
