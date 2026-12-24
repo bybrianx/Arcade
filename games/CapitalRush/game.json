@@ -1,0 +1,8 @@
+{
+ "name":"Capital Rush",
+ "description":"Race through all 50 U.S. state capitals in four game modes.",
+ "categories":["Geography","Speed"],
+ "icon":"icon.svg",
+ "color":"amber",
+ "instructions":"Choose a mode and time limit. Unlimited counts up.\nType the capital in Random Rush or Map Challenge, or the state in Reverse. Correct answers count automatically. Press Enter to check a guess. In Multiple Choice, tap one of four cities.\nHints are free. Skip returns a question later. Finish all 50 before time runs out or give up to review missed capitals."
+}
