@@ -25,3 +25,4 @@ details{margin-top:13px}summary{list-style:none}summary:after{content:'⌄'}deta
 .shake{animation:shake .22s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes fade{from{opacity:.45}}.flag,.card,dialog{animation:fade .17s}
 @media(max-height:650px){.flag{height:24svh;margin:12px auto}main{padding-top:50px}.answers button{min-height:58px}}
 @media(max-width:390px){dialog{padding:15px}.group>*{font-size:13px}.card{font-size:18px}}
+.limit input{width:106px;padding:10px;font-size:18px;font-variant-numeric:tabular-nums;color:var(--g)}

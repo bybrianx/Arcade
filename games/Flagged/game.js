@@ -4,7 +4,7 @@ const icon=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const modes=['Multiple Choice','Type Answer'], regions=['Africa','Asia','Europe','North America','South America','Oceania']
 const levels=['Easy','Medium','Hard','Expert'], counts=[10,25,50,100,'All']
 const presets=['Quick Game','Standard','Extended','Marathon','Custom']
-const durations=mode=>mode?[50,110,220,440]:[25,55,110,220], timers=['Time Attack','Stopwatch','Countdown']
+const durations=mode=>mode?[50,110,220,440]:[25,55,110,220], timers=['Countdown','Stopwatch','Countdown']
 const hints=['Identify as many flags as possible before time runs out.','Finish the selected flags as quickly as possible. No time limit.','Complete the selected number of flags before time runs out.']
 let config, round, code, seed, playing=false, locked=false, interval, delay, fuzzy
 function home(){
@@ -62,15 +62,18 @@ function setup(mode){
 }
 function group(key,labels,multi=false){
  return '<div class="'+(multi?'chips':'group')+'">'+labels.map((v,i)=>{
- let on=multi?(config[key]>>i&1):config[key]===i
+ let on=multi?(config[key]>>i&1):(key==='timer'?+(config.timer===1):config[key])===i
  return `<button aria-pressed="${!!on}" class="${on?'on':''}" onclick="change('${key}',${i},${multi})">${v}</button>`
  }).join('')+'</div>'
 }
 function change(k,i,multi){
+ if(k==='timer')i=i===1?1:2
  if(k==='preset'){
   if(i===4){$('presetInfo').textContent='Choose your own settings.';return}
   Object.assign(config,{count:i,timer:2,seconds:durations(config.mode)[i]})
  }else config[k]=multi?config[k]^(1<<i):i
+ if(config.timer!==1)config.timer=config.count===4?0:2
+ if(!config.seconds&&config.timer===1)config.seconds=durations(config.mode)[1]
  settings()
 }
 function settings(){
@@ -79,10 +82,9 @@ function settings(){
  modal.innerHTML=header(modes[c.mode])+`
  <label for="preset">Preset</label><select id="preset" onchange="change('preset',+this.value)">${presets.map((x,i)=>`<option value="${i}" ${i===p?'selected':''}>${x}${i===4?'':' · '+counts[i]+' flags · '+clock(durations(c.mode)[i])}</option>`).join('')}</select>
  <small id="presetInfo">${p===4?'Choose your own settings.':counts[p]+' flags · '+clock(durations(c.mode)[p])}</small>
- <div class="label">Timer</div>${group('timer',timers)}<small>${hints[c.timer]}</small>
- ${c.timer?'<div class="label">Questions</div>'+group('count',counts):''}
- ${c.timer===1?'':`<div class="label">Time limit</div><div class="group">${[30,60,180,300].map(t=>`<button class="${c.seconds===t?'on':''}" onclick="change('seconds',${t})">${clock(t)}</button>`).join('')}</div>
- <div class="row"><label>Minutes<input type=number min=0 max=99 id=min value="${Math.floor(c.seconds/60)}" oninput="timeEdit()"></label><label>Seconds<input id=sec type=number min=0 max=59 value="${c.seconds%60}" oninput="timeEdit()"></label></div>`}
+ <div class="label">Timer</div>${group('timer',timers.slice(0,2))}<small>${hints[c.timer]}</small>
+ <div class="label">Questions</div>${group('count',counts)}
+ ${c.timer===1?'':`<label class="row limit">Time limit<input id="limit" inputmode="numeric" maxlength="5" aria-label="Time limit in minutes and seconds" placeholder="MM:SS" value="${c.seconds?clock(c.seconds):''}" onfocus="this.select()" onclick="this.select()" oninput="timeEdit()" onblur="if(config.seconds)this.value=clock(config.seconds)"></label>`}
  ${c.mode?'':`<div class="label">Answer choices</div>${group('hard',['Medium','Hard'])}<small>${c.hard?'Look for flags with similar colors and patterns.':'Most alternatives come from the same region.'}</small>`}
  <details id=advanced ${open?'open':''}><summary>Advanced settings ${c.level===6?'· Medium + Hard':''}</summary>
  <div class="label">Country difficulty</div>${group('level',levels,true)}
@@ -97,10 +99,15 @@ function validate(){
  $('error').textContent=err;$('start').disabled=!!err;$('copy').disabled=!!err;$('copy').textContent=err?'—':(code=encode())+' ⧉'
 }
 function timeEdit(){
- let a=$('min'),b=$('sec')
- config.seconds=a.validity.valid&&b.validity.valid?60*Number(a.value)+Number(b.value):0
- $('preset').value=preset();$('presetInfo').textContent=$('preset').selectedOptions[0].textContent
- document.querySelectorAll('#popup .group button').forEach(x=>{if(x.textContent.includes(':'))x.classList.toggle('on',x.textContent===clock(config.seconds))})
+ const field=$('limit')
+ const raw=field.value.trim()
+ const digits=raw.replace(':','')
+ const ok=/^(?:\d{1,4}|\d{1,2}:\d{2})$/.test(raw)
+ const sec=Number(digits.slice(-2))
+ config.seconds=ok&&sec<60?Number(digits.slice(0,-2))*60+sec:0
+ if(ok&&digits.length===4&&!raw.includes(':'))field.value=digits.slice(0,-2)+':'+digits.slice(-2)
+ $('preset').value=preset()
+ $('presetInfo').textContent=preset()===4?'Choose your own settings.':counts[config.count]+' flags · '+clock(config.seconds)
  validate()
 }
 function join(){
@@ -108,7 +115,7 @@ function join(){
  $('join').onsubmit=e=>{
  e.preventDefault();code=$('key').value.replace(/[-\s]/g,'').toUpperCase();round=+$('number').value
  if(!decode(code))return $('error').textContent='Check the game code and try again.'
- modal.innerHTML=header(modes[config.mode])+`<p>${timers[config.timer]} · ${config.timer?size()+' flags':'Unlimited pace'} ${config.timer===1?'':'· '+clock(config.seconds)}</p>${share()}<button class=primary onclick="start()">Start Game</button>`
+ modal.innerHTML=header(modes[config.mode])+`<p>${timers[config.timer]} · ${config.timer?size()+' flags':'All flags'} ${config.timer===1?'':'· '+clock(config.seconds)}</p>${share()}<button class=primary onclick="start()">Start Game</button>`
  }
  modal.showModal();$('key').focus()
 }
