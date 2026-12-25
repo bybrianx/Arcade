@@ -1,0 +1,8 @@
+{
+ "name":"World 155",
+ "description":"Name countries or find them on a rotating satellite globe.",
+ "categories":["Geography","Speed"],
+ "icon":"icon.svg",
+ "color":"blue",
+ "instructions":"Choose a region, round size and time limit. Drag in any direction to rotate the globe. Pinch or scroll to zoom. Zoom in for small island markers.\nName the Country: Tap a country and type its name. Press Enter to check a guess. Locate unsolved helps you find remaining countries.\nFind the Country: Start with familiar countries. Tap the country matching the name and flag. You have three tries. Skip brings it back later. An arrow at your wrong guess points toward the target. After three misses follow the globe and tap the circled country to continue. Feedback pauses the clock.\nHint narrows the region, zooms in, then outlines the answer. The 155 largest countries by area are playable. Guided answers turn green and remain in Retry missed. Use the menu button to hide or restore controls."
+}

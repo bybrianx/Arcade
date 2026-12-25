@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>World 155</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<body class="home">
+<div id="stage"><canvas id="earth"></canvas><canvas id="map" aria-label="Interactive globe"></canvas></div>
+<main id="setup">
+<div class="brand"><img src="icon.svg" width="44" alt="">World <em>155</em></div>
+<p id="tagline">Explore the globe. Test your geography.</p>
+<form id="form">
+<label>Game mode</label><div class="row"><button type="button" id="name" class="on">Name the Country</button><button type="button" id="find">Find the Country</button></div>
+<p id="explain">Tap a country and type its name.</p>
+<label for="region">Region</label><select id="region"></select>
+<div class="row"><div><label for="count">Countries</label><select id="count"></select><input type="number" id="size" min="1" placeholder="How many?" hidden disabled required></div>
+<div><label for="time">Time limit</label><select id="time"></select><input id="custom" pattern="[0-9]{1,3}:[0-5][0-9]" placeholder="MM:SS" hidden disabled required></div></div>
+<button class="primary">Start Game &nbsp; →</button></form>
+</main>
+<header id="hud" hidden><div class="row"><button onclick="giveUp()">Give up</button><b id="score"></b><time id="clock"></time></div><div id="prompt"></div><progress id="bar"></progress></header>
+<div id="tools" hidden><button title="Show or hide controls" onclick="document.body.classList.toggle('clear')">☰</button><button title="Zoom in" onclick="zoom(1.6)">+</button><button title="Zoom out" onclick="zoom(.625)">−</button><button title="Reset globe" onclick="resetView()">↺</button><button title="Fullscreen" onclick="full()">⛶</button></div>
+<section id="play" hidden></section>
+<div id="success" role="status" aria-live="polite" hidden><div id="verdict"></div><b id="solvedName"></b><div id="award"></div></div>
+<aside id="results" hidden></aside>
+<dialog id="confirmEnd">End this round?<p>The clock keeps running.</p><button onclick="$('confirmEnd').close()">Continue</button> <button onclick="finish()">Give up</button></dialog>
+<script src="d3.min.js"></script><script src="data.js"></script><script src="earth.js"></script><script src="gpu.js"></script><script src="stars.js"></script><script src="globe.js"></script><script src="navigation.js"></script><script src="game.js"></script>
