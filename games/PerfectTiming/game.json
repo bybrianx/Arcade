@@ -1,0 +1,8 @@
+{
+ "name":"Perfect Timing",
+ "description":"Stop a hidden stopwatch as close to the target as you can.",
+ "categories":["Timing","Speed"],
+ "color":"mint",
+ "icon":"icon.svg",
+ "instructions":"Enter seconds in Classic or choose Random for a new target each round.\nPress Start or Space. The target and stopwatch are hidden during each attempt. Tap anywhere or press Space when you think you’ve reached the target.\nMatch the target to the millisecond for confetti! Retry keeps your target and waits for Start."
+}

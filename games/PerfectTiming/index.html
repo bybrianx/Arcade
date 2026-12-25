@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perfect Timing</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg">
+<main>
+<header><h1>Perfect Timing</h1><nav><button aria-pressed="true">Classic</button><button aria-pressed="false">Random</button></nav></header>
+<section><label for="goal">Target time</label><div><input id="goal" value="10.000" inputmode="decimal" autocomplete="off" maxlength="9"><span>s</span></div><small id="help">Tap the time to edit</small></section>
+<button id="action">START</button>
+<footer id="status" role="status">Press the button or Space to start</footer>
+</main>
+<div id="results" hidden aria-live="polite">
+<div class="caption">Your time</div>
+<h2 id="actual"></h2>
+<article><div>Target<b id="target"></b></div><div>Difference<b id="difference"></b></div></article>
+<button id="retry">Retry</button><button id="menu">Main Menu</button>
+</div><script src="game.js"></script></html>
